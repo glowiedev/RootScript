@@ -1,0 +1,269 @@
+==================
+Import and program call
+==================
+
+program hello
+import memo from "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr"
+memo.addMemo("Hello, World")
+accept
+
+---
+
+(source_file
+  (program_declaration
+    (identifier))
+  (import_statement
+    (identifier)
+    (string
+      (string_content)))
+  (expression_statement
+    (call
+      (attribute
+        (identifier)
+        (identifier))
+      (arguments
+        (string
+          (string_content)))))
+  (accept_statement))
+
+==================
+Accounts object, shorthand and trailing semicolons
+==================
+
+import spl from 'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA';
+spl.transfer(amount, { source, destination: vault, multiSigners: [a, b] });
+accept;
+
+---
+
+(source_file
+  (import_statement
+    (identifier)
+    (string
+      (string_content)))
+  (expression_statement
+    (call
+      (attribute
+        (identifier)
+        (identifier))
+      (arguments
+        (identifier)
+        (object
+          (shorthand_property)
+          (pair
+            (property_identifier)
+            (identifier))
+          (pair
+            (property_identifier)
+            (list
+              (identifier)
+              (identifier)))))))
+  (accept_statement))
+
+==================
+A call may span lines and hold comments
+==================
+
+spl.transferChecked(amount * 2, 9, {   // checked
+    source,                            # from
+    mint: mint,
+})
+accept
+
+---
+
+(source_file
+  (expression_statement
+    (call
+      (attribute
+        (identifier)
+        (identifier))
+      (arguments
+        (binary_expression
+          (identifier)
+          (integer))
+        (integer)
+        (object
+          (comment)
+          (shorthand_property)
+          (comment)
+          (pair
+            (property_identifier)
+            (identifier))))))
+  (accept_statement))
+
+==================
+Comment markers inside strings are text
+==================
+
+memo.addMemo("see https://x.y #1 // not a comment") // a comment
+memo.addMemo('it\'s \u{1F680}') # another
+
+---
+
+(source_file
+  (expression_statement
+    (call
+      (attribute
+        (identifier)
+        (identifier))
+      (arguments
+        (string
+          (string_content)))))
+  (comment)
+  (expression_statement
+    (call
+      (attribute
+        (identifier)
+        (identifier))
+      (arguments
+        (string
+          (string_content)
+          (escape_sequence)
+          (string_content)
+          (escape_sequence)))))
+  (comment))
+
+==================
+Literals in arguments
+==================
+
+demo.configure({ fee: -1, rate: 1.5, on: true, none: null, kind: { __kind: "limit" } }, [0xff, 1_000])
+
+---
+
+(source_file
+  (expression_statement
+    (call
+      (attribute
+        (identifier)
+        (identifier))
+      (arguments
+        (object
+          (pair
+            (property_identifier)
+            (unary_expression
+              (integer)))
+          (pair
+            (property_identifier)
+            (float))
+          (pair
+            (property_identifier)
+            (boolean))
+          (pair
+            (property_identifier)
+            (null))
+          (pair
+            (property_identifier)
+            (object
+              (pair
+                (property_identifier)
+                (string
+                  (string_content))))))
+        (list
+          (integer)
+          (integer))))))
+
+==================
+RootBit lines are unchanged
+==================
+
+checked enum Side Buy Sell
+input amount:u64 side:Side
+account book mut owned amounts:u64[4]
+callee sys "11111111111111111111111111111111"
+fn net(amount, fee=0)
+    require amount >= fee else 99
+    return amount-fee
+end
+for i in 0..4
+    book.amounts[i] = add<u64>(book.amounts[i], 2)
+done
+invoke(sys, [write(book)], [u8(3),u64(amount)])
+
+---
+
+(source_file
+  (enum_declaration
+    (type_identifier)
+    (variant)
+    (variant))
+  (input_declaration
+    (field
+      (identifier)
+      (primitive_type))
+    (field
+      (identifier)
+      (type_identifier)))
+  (account_declaration
+    (identifier)
+    (account_modifier)
+    (account_modifier)
+    (field
+      (identifier)
+      (array_type
+        (primitive_type)
+        (integer))))
+  (callee_declaration
+    (identifier)
+    (string
+      (string_content)))
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier))
+      (parameter
+        (identifier)
+        (integer))))
+  (require_statement
+    (binary_expression
+      (identifier)
+      (identifier))
+    (integer))
+  (return_statement
+    (binary_expression
+      (identifier)
+      (identifier)))
+  (end_statement)
+  (for_statement
+    (identifier)
+    (range
+      (integer)
+      (integer)))
+  (assignment
+    (subscript
+      (attribute
+        (identifier)
+        (identifier))
+      (identifier))
+    (call
+      (identifier)
+      (type_arguments)
+      (arguments
+        (subscript
+          (attribute
+            (identifier)
+            (identifier))
+          (identifier))
+        (integer))))
+  (done_statement)
+  (expression_statement
+    (call
+      (identifier)
+      (arguments
+        (identifier)
+        (list
+          (call
+            (identifier)
+            (arguments
+              (identifier))))
+        (list
+          (call
+            (identifier)
+            (arguments
+              (integer)))
+          (call
+            (identifier)
+            (arguments
+              (identifier))))))))

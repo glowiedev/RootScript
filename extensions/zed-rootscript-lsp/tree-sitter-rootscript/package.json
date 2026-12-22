@@ -1,0 +1,13 @@
+{
+  "name": "tree-sitter-rootscript",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tree-sitter grammar for the RootScript language",
+  "scripts": {
+    "generate": "tree-sitter generate --abi 14",
+    "test": "tree-sitter test"
+  },
+  "devDependencies": {
+    "tree-sitter-cli": "^0.27.3"
+  }
+}
