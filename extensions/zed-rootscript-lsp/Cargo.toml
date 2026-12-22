@@ -1,0 +1,18 @@
+[package]
+name = "zed-rootscript-lsp"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Zed extension that registers RootScript and launches rootscript-language-server"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# Stable Zed (v1.33.0) accepts extension API versions 0.0.1 ..= 0.7.0; 0.7.0 is
+# also the newest release on crates.io.
+zed_extension_api = "0.7.0"
+
+# Standalone crate: it is compiled to `wasm32-wasip2` by Zed and must not be
+# pulled into the repository's native Cargo workspace.
+[workspace]

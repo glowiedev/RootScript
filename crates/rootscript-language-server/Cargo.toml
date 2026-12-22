@@ -1,0 +1,18 @@
+[package]
+name = "rootscript-language-server"
+version.workspace = true
+edition.workspace = true
+# `lsp-server` is an edition 2024 crate, which needs Rust 1.85; the rest of
+# the workspace only needs 1.82.
+rust-version = "1.85"
+description = "Language server (LSP over stdio) for RootScript"
+
+[[bin]]
+name = "rootscript-language-server"
+path = "src/main.rs"
+
+[dependencies]
+rootscript.workspace = true
+serde_json.workspace = true
+lsp-server = "0.10.0"
+lsp-types = "0.97.0"

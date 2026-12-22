@@ -1,0 +1,4 @@
+program hello
+import memo from "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr"
+memo.addMemo("Hello, World")
+accept

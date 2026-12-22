@@ -1,0 +1,19 @@
+name = "RootScript"
+grammar = "rootscript"
+path_suffixes = ["rootscript"]
+# The first entry is used by `editor: toggle comments`; both are continued on
+# newline.
+line_comments = ["// ", "# "]
+tab_size = 4
+autoclose_before = ";:.,=}]) \t\n"
+brackets = [
+  { start = "(", end = ")", close = true, newline = true },
+  { start = "[", end = "]", close = true, newline = true },
+  { start = "{", end = "}", close = true, newline = true },
+  { start = "\"", end = "\"", close = true, newline = false, not_in = ["comment", "string"] },
+  { start = "'", end = "'", close = true, newline = false, not_in = ["comment", "string"] },
+]
+# Blocks open with if, else, for, case or a multi-line fn (a signature with
+# no "= expression" after it) and close with else, end, done or the next case.
+increase_indent_pattern = "^\\s*((if|else|for|case)\\b[^#]*|fn\\s+\\w+(<\\w+>)?\\s*\\([^()#]*\\)(\\s*->\\s*\\w+)?\\s*)((#|//).*)?$"
+decrease_indent_pattern = "^\\s*(else|end|done|case)\\b"

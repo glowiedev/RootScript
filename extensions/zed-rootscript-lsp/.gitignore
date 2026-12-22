@@ -1,0 +1,6 @@
+# Build output (cargo, and the artefacts Zed writes when installing a dev extension)
+target/
+extension.wasm
+grammars/
+# The tree-sitter CLI, installed by `npm install` in tree-sitter-rootscript
+node_modules/

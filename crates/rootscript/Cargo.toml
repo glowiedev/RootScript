@@ -1,0 +1,11 @@
+[package]
+name = "rootscript"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "The RootScript compiler library: transpiles .rootscript sources to RootBit"
+
+[dependencies]
+serde_json.workspace = true
+bs58 = "0.5"
+sha2 = "0.10"

@@ -1,0 +1,11 @@
+program pay
+// Moves `amount` tokens from `source` to `destination`.
+// `authority` owns (or is a delegate of) `source` and must sign.
+import spl from "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+input amount:u64
+account source mut token
+account destination mut token
+account authority signer
+require amount > 0
+spl.transfer(amount, { source, destination, authority })
+accept

@@ -1,0 +1,24 @@
+id = "rootscript"
+name = "RootScript"
+version = "0.1.0"
+schema_version = 1
+authors = ["RootScript contributors"]
+description = "RootScript language support for Zed, powered by rootscript-language-server"
+
+# The language is registered from `languages/rootscript/`, whose queries
+# colour it using the tree-sitter grammar below.
+#
+# Zed builds a grammar from a commit of a git repository. The grammar lives in
+# this repository, in `tree-sitter-rootscript`, so `rev` is the commit of this
+# repository whose grammar Zed builds and `path` is the grammar's folder in it.
+# After changing the grammar, commit and push the change, then set `rev` to
+# that commit.
+[grammars.rootscript]
+repository = "https://github.com/glowiedev/RootScript"
+rev = "7bcc55ff21ae87ba510a76a38c906ec0f071eeb8"
+path = "extensions/zed-rootscript-lsp/tree-sitter-rootscript"
+
+[language_servers.rootscript-language-server]
+name = "RootScript Language Server"
+languages = ["RootScript"]
+language_ids = { "RootScript" = "rootscript" }

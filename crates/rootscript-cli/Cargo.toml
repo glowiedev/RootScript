@@ -1,0 +1,14 @@
+[package]
+name = "rootscript-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "The `rootscript` command line tool: compiles .rootscript files to RootBit"
+
+[[bin]]
+name = "rootscript"
+path = "src/main.rs"
+
+[dependencies]
+rootscript.workspace = true
+clap = { version = "4", features = ["derive"] }

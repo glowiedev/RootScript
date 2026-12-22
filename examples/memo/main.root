@@ -1,0 +1,4 @@
+program hello
+callee memo "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr"
+invoke(memo, [], [u8(72),u8(101),u8(108),u8(108),u8(111),u8(44),u8(32),u8(87),u8(111),u8(114),u8(108),u8(100)])
+accept
